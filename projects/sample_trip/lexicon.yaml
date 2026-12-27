@@ -1,0 +1,84 @@
+version: 1
+languages: []
+entries:
+- word: Elin
+  language: ''
+  ipa: ''
+  respelling: Eelin
+  alternatives: []
+  status: approved
+  source: manifest
+  notes: example of a name the voice model misreads
+- word: Madeira
+  language: pt-pt
+  ipa: mˌɐdˈeɪɾɐ
+  respelling: muh day ruh
+  alternatives:
+  - muhdayruh
+  status: needs_review
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: Funchal
+  language: pt-pt
+  ipa: fũŋʃˈɑl
+  respelling: foon shahl
+  alternatives:
+  - foon shol
+  - foonshahl
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: Câmara de Lobos
+  language: pt-pt
+  ipa: kˈɐ̃mɐɾɐ dɨ lˈobʊʃ
+  respelling: kuh muh ruh duh loh boosh
+  alternatives:
+  - kuhmuhruh duh lohboosh
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: Pico do Arieiro
+  language: pt-pt
+  ipa: pˈikʊ dʊ ˌɐɾiˈeɪɾʊ
+  respelling: pee koo doo uh ree ay roo
+  alternatives:
+  - peekoo doo uhree ayroo
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: São Vicente
+  language: pt-pt
+  ipa: sɐ̃ʊ̃ vˌisˈeɪŋtɨ
+  respelling: sow vee sayn tuh
+  alternatives:
+  - sow veesayntuh
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: Porto Moniz
+  language: pt-pt
+  ipa: pˈoɾətʊ munˈiʃ
+  respelling: pohr too moo neesh
+  alternatives:
+  - pohrtoo mooneesh
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: Santana
+  language: pt-pt
+  ipa: sˌɐ̃ŋtˈɐ̃nɐ
+  respelling: sun tuh nuh
+  alternatives:
+  - suntuhnuh
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it
+- word: Ponta de São Lourenço
+  language: pt-pt
+  ipa: pˈoŋtɐ dɨ sɐ̃ʊ̃ lˌuwɾˈeɪŋsʊ
+  respelling: pohn tuh duh sow loow rayn soo
+  alternatives:
+  - pohntuh duh sow loowraynsoo
+  status: auto
+  source: espeak
+  notes: auto-detected Portuguese place name; listen before you approve it

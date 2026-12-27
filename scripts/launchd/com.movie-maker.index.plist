@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template for the hourly background pre-index. Not installed by anything in the repo.
+  __REPO__ is the absolute path of the main checkout; the install command in the doc fills it in.
+  Every hour it starts `movie-maker index --idle --max-minutes 120`, which does nothing unless the machine is idle
+  (no keyboard or mouse for 10 minutes, on AC power, no render or other registered run, model slot free) and stops
+  itself after two hours. A run that is still going when the next hour comes makes the new one exit at once.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.movie-maker.index</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>__REPO__/.venv/bin/movie-maker</string>
+        <string>index</string>
+        <string>--idle</string>
+        <string>--max-minutes</string>
+        <string>120</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>__REPO__</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>StartInterval</key>
+    <integer>3600</integer>
+    <key>RunAtLoad</key>
+    <false/>
+
+    <!-- low priority: lowest CPU weight, throttled disk I/O, background scheduling class -->
+    <key>Nice</key>
+    <integer>10</integer>
+    <key>LowPriorityIO</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>__REPO__/data/logs/index.log</string>
+    <key>StandardErrorPath</key>
+    <string>__REPO__/data/logs/index.log</string>
+</dict>
+</plist>

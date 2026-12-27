@@ -1,0 +1,606 @@
+# An invented example. The people, dates and script are made up; the places are real, and no media comes with it.
+title: Nine Harbours
+project_id: sample_trip
+people:
+  iPhone 16 Pro: Jon
+  iPhone 14: Elin
+cast:
+- Jon
+- Elin
+pronunciations:
+  Elin: Eelin
+forbidden_spellings:
+- John
+- Ellen
+look: atlantic
+target_duration_sec: 420.0
+fps: 30
+resolution:
+- 3840
+- 2160
+outputs:
+- sdr709
+- hlg2020
+delivery:
+  auto:
+  - family-preview
+  - tv-4k-hdr
+media_dir: data/inputs/media
+output_filename: sample_trip_directors_cut_v1.mp4
+opening_card:
+  kicker: A MEMOIR IN NINE CHAPTERS
+  title: Nine Harbours
+  subtitle: Madeira, Portugal · May 2025
+end_card:
+  kicker: FOR ELIN
+  title: Thank you for counting
+  subtitle: Photographs by Jon & Elin · Madeira · May 2025
+region:
+  bbox:
+  - 32.0
+  - 33.5
+  - -18.0
+  - -16.0
+map:
+  hud_text: ''
+  subtitle_mode: auto
+  ground:
+    zoom: 11
+    bbox:
+    - 32.5468
+    - 32.9902
+    - -17.4023
+    - -16.5234
+  flight:
+    zoom: 6
+    bbox:
+    - 27.0591
+    - 40.9799
+    - -22.5
+    - -11.25
+chapters:
+- id: cluster_1
+  name: Arrival in Funchal
+  center:
+    lat: 32.648
+    lon: -16.908
+  card:
+    kicker: CHAPTER I
+    title: Funchal
+    subtitle: Arrival · Harbour at Dusk
+  script: We came to Madeira with two phones, one suitcase each, and no plan beyond breakfast. From the window in Funchal
+    the harbour lights came on one by one. Elin counted them and lost her place twice. I said nothing, because I had
+    stopped counting at six.
+  ambience_hint: coast
+  match:
+    all:
+    - date:
+        days:
+        - '2025-05-12'
+    - any:
+      - gps:
+          center:
+          - 32.648
+          - -16.908
+          radius_km: 6.0
+      - no_gps: true
+  map:
+    from:
+      lat: 34.5
+      lon: -13.0
+    subtitle: Crossing the Atlantic
+    pin_label: Funchal Harbour
+- id: cluster_2
+  name: Funchal Old Town & Market
+  center:
+    lat: 32.648
+    lon: -16.908
+  card:
+    kicker: CHAPTER II
+    title: Funchal Old Town
+    subtitle: Painted Doors · Farmers' Market
+  script: In the old town the doors are painted, and no two of them agree. We walked the lanes slowly, then lost an hour
+    in the market among flowers and fruit we could not name. Elin bought the strangest one. It tasted like a pear with
+    opinions.
+  ambience_hint: coast
+  match:
+    all:
+    - date:
+        days:
+        - '2025-05-13'
+    - any:
+      - gps:
+          center:
+          - 32.648
+          - -16.908
+          radius_km: 2.0
+      - no_gps: true
+    - not:
+        date:
+          start: '2025-05-13T14:00:00'
+          end: '2025-05-13T19:00:00'
+  fallback_match:
+    gps:
+      center:
+      - 32.648
+      - -16.908
+      radius_km: 2.0
+  map:
+    from: previous
+    pin_label: Funchal Old Town
+- id: cluster_3
+  name: Câmara de Lobos
+  center:
+    lat: 32.65
+    lon: -16.977
+  card:
+    kicker: CHAPTER III
+    title: Câmara de Lobos
+    subtitle: Fishing Village · Painted Boats
+  script: Câmara de Lobos is a fishing village a short drive along the coast. The boats are pulled up on the stones,
+    blue and yellow and red, and the cats seem to run the place. We shared a bench with one of them. It did not move
+    over for us.
+  ambience_hint: coast
+  match:
+    any:
+    - gps:
+        center:
+        - 32.65
+        - -16.977
+        radius_km: 2.5
+    - date:
+        start: '2025-05-13T14:00:00'
+        end: '2025-05-13T19:00:00'
+  fallback_match:
+    gps:
+      center:
+      - 32.65
+      - -16.977
+      radius_km: 4.0
+  map:
+    from: previous
+    pin_label: Câmara de Lobos
+- id: cluster_4
+  name: Pico do Arieiro
+  center:
+    lat: 32.7356
+    lon: -16.9289
+  card:
+    kicker: CHAPTER IV
+    title: Pico do Arieiro
+    subtitle: Mountain Road · Above the Clouds
+  script: The road to Pico do Arieiro climbs until the trees give up. We had packed for sunshine and got wind, so we
+    wore everything we owned at once. Then the cloud dropped below us, all in one go, and for a minute the mountains
+    looked like islands.
+  ambience_hint: wind
+  match:
+    gps:
+      center:
+      - 32.7356
+      - -16.9289
+      radius_km: 4.0
+  fallback_match:
+    gps:
+      center:
+      - 32.7356
+      - -16.9289
+      radius_km: 6.0
+  map:
+    from: previous
+    pin_label: Pico do Arieiro
+- id: cluster_5
+  name: São Vicente
+  center:
+    lat: 32.796
+    lon: -17.044
+  card:
+    kicker: CHAPTER V
+    title: São Vicente
+    subtitle: North Coast · Green Valley
+  script: On the north side everything is greener, and the valley at São Vicente is the greenest of all. We ate soup
+    in a small square while the rain made up its mind. Elin drew the church in her notebook. I drew the soup, which was
+    easier.
+  ambience_hint: gardens
+  match:
+    gps:
+      center:
+      - 32.796
+      - -17.044
+      radius_km: 4.0
+  fallback_match:
+    gps:
+      center:
+      - 32.796
+      - -17.044
+      radius_km: 6.0
+  map:
+    from: previous
+    pin_label: São Vicente
+- id: cluster_6
+  name: Porto Moniz & the North Shore
+  center:
+    lat: 32.867
+    lon: -17.17
+  card:
+    kicker: CHAPTER VI
+    title: Porto Moniz
+    subtitle: Sea Pools · Black Lava Rock
+  script: At Porto Moniz the sea fills pools in the black lava rock, and people swim in them as if that were normal.
+    The water was cold enough to end a conversation. Elin went in first. I followed, eventually, and with a great deal
+    of commentary.
+  ambience_hint: water
+  match:
+    any:
+    - date:
+        days:
+        - '2025-05-16'
+    - all:
+      - gps:
+          bbox:
+          - 32.5
+          - 33.0
+          - -17.4
+          - -16.6
+      - not:
+          any:
+          - gps:
+              center:
+              - 32.648
+              - -16.908
+              radius_km: 4.0
+          - gps:
+              center:
+              - 32.65
+              - -16.977
+              radius_km: 4.0
+          - gps:
+              center:
+              - 32.7356
+              - -16.9289
+              radius_km: 4.0
+          - gps:
+              center:
+              - 32.796
+              - -17.044
+              radius_km: 4.0
+          - gps:
+              center:
+              - 32.805
+              - -16.881
+              radius_km: 4.0
+          - gps:
+              center:
+              - 32.743
+              - -16.701
+              radius_km: 4.0
+          - gps:
+              center:
+              - 32.676
+              - -16.902
+              radius_km: 4.0
+  map:
+    from: previous
+    pin_label: Porto Moniz
+- id: cluster_7
+  name: Santana
+  center:
+    lat: 32.805
+    lon: -16.881
+  card:
+    kicker: CHAPTER VII
+    title: Santana
+    subtitle: Thatched Houses · Garden Paths
+  script: Santana is known for its small thatched houses, with roofs that reach almost to the ground. We arrived between
+    two showers and had the garden to ourselves. A hen inspected our shoes. We must have passed, because she let us stay
+    until the light went.
+  ambience_hint: gardens
+  match:
+    any:
+    - all:
+      - date:
+          days:
+          - '2025-05-17'
+          - '2025-05-18'
+      - gps:
+          center:
+          - 32.805
+          - -16.881
+          radius_km: 4.0
+    - date:
+        start: '2025-05-17T16:30:00'
+        end: '2025-05-17T20:00:00'
+  fallback_match:
+    gps:
+      center:
+      - 32.805
+      - -16.881
+      radius_km: 4.0
+  map:
+    from: previous
+    pin_label: Santana
+  prefer:
+  - IMG_0412.MOV
+- id: cluster_8
+  name: Ponta de São Lourenço
+  center:
+    lat: 32.743
+    lon: -16.701
+  card:
+    kicker: CHAPTER VIII
+    title: Ponta de São Lourenço
+    subtitle: Eastern Headland · Coast Path
+  script: The island runs out at Ponta de São Lourenço, a long bare headland with sea on both sides. We walked until
+    the path did too. Elin sat down on a warm rock and said nothing for a while. It was the right thing to say.
+  ambience_hint: coast
+  match:
+    any:
+    - gps:
+        center:
+        - 32.743
+        - -16.701
+        radius_km: 6.0
+    - date:
+        start: '2025-05-18T13:00:00'
+        end: '2025-05-18T17:45:00'
+  fallback_match:
+    gps:
+      center:
+      - 32.743
+      - -16.701
+      radius_km: 8.0
+  map:
+    from: previous
+    pin_label: Ponta de São Lourenço
+- id: cluster_9
+  name: Monte Gardens
+  center:
+    lat: 32.676
+    lon: -16.902
+  card:
+    kicker: CHAPTER IX
+    title: Monte
+    subtitle: Hillside Gardens · Last Morning
+  script: Our last morning was in Monte, in the gardens above the city. The camellias were over and the ferns did not
+    care. We found the harbour again, far below, and Elin counted the boats. Nine, she said. Thank you, Elin. I make
+    it nine as well.
+  ambience_hint: gardens
+  match:
+    date:
+      days:
+      - '2025-05-19'
+  map:
+    from: previous
+    pin_label: Monte Gardens
+music:
+  movements:
+  - key: arrival
+    prompt: Cinematic acoustic travel soundtrack, delicate nylon-string Spanish guitar, warm acoustic bass, gentle ocean
+      swell, restrained dynamics leaving ample room for dialogue narration, subtle cello harmony, uplifting and exploratory,
+      48kHz broadcast stereo.
+    seed: 101
+    chapters:
+    - cluster_1
+    - cluster_2
+  - key: peaks
+    prompt: Cinematic pastoral instrumental, lyrical cello ensemble, fingerpicked acoustic guitar, misty atmospheric
+      pads, soaring emotional melody, deep volcanic reverence, evocative, gentle percussion, clean acoustic production,
+      plenty of space for spoken voiceover.
+    seed: 202
+    chapters:
+    - cluster_3
+    - cluster_4
+  - key: north_coast
+    prompt: Warm organic folk-cinematic cue, rhythmic nylon guitar picking, earthy cello lines, brushed acoustic percussion,
+      peaceful pastoral warmth, green island countryside atmosphere, dynamic development, room for spoken voice.
+    seed: 303
+    chapters:
+    - cluster_5
+    - cluster_6
+    - cluster_7
+  - key: finale
+    prompt: Triumphant yet heartfelt closing score, soaring cello quartet, resonant acoustic guitar, warm piano chords,
+      brushed snare, inspiring and deeply reflective, breathtaking coastal sunset finale, broadcast-quality master.
+    seed: 404
+    chapters:
+    - cluster_8
+    - cluster_9
+  crossfade_sec: 4.0
+  palette:
+    defaults:
+      timesignature: 4
+      crossfade_bars: 2
+    sections:
+      cold_open:
+        caption: driving cinematic strings ostinato, percussive staccato, rhythmic nylon and steel string guitar, taiko
+          toms and snare, urgent rising tension, energetic, instrumental
+        layers:
+          sparse: a single dry staccato violin ostinato and nothing else, extremely sparse, minimal, tense, quiet, no
+            percussion, no drums, instrumental
+          mid: driving strings ostinato, plucked acoustic guitar riff, taiko toms and snare enter, rising tension, instrumental
+          full: full driving cinematic score, strings ostinato in octaves, taiko drums, snare rolls, cymbal crashes,
+            low brass stabs, huge energy, instrumental
+        bpm: 120
+        key: A minor
+        energy: 7
+        peak: 10
+        ending: stop
+        level_bias_db: -3
+      title:
+        group: open
+        transition_in: hit
+        caption: solo plucked nylon string classical guitar, a single gentle motif, soft warm pads, sparse and intimate,
+          no percussion, quiet and curious, instrumental
+        layers:
+          sparse: a single plucked nylon string classical guitar playing a slow curious motif and nothing else, extremely
+            sparse, minimal, very quiet, no percussion, no drums, instrumental
+          mid: nylon guitar and soft warm pads, a few pizzicato strings entering gently, no percussion, no drums, quiet
+            and curious, instrumental
+          full: playful full ensemble, nylon guitar, pizzicato violins, cajon and tambourine, bright glockenspiel, warm
+            bass, sunny and lively, instrumental
+        bpm: 100
+        key: C major
+        energy: 1
+        hit_on_entry: true
+      cluster_1:
+        group: open
+        energy: 2.5
+        peak: 4.5
+      cluster_2:
+        caption: warm old town stroll, nylon guitar arpeggios, a bright metallic twelve string mandolin-like plucked
+          melody with shimmering tremolo, pizzicato violins, brushed hand percussion, playful and curious, instrumental
+        layers:
+          sparse: a single nylon guitar playing slow soft arpeggios and nothing else, extremely sparse, minimal, very
+            quiet, no percussion, no drums, instrumental
+          mid: nylon guitar arpeggios, bright metallic twelve string mandolin-like melody with tremolo enters, light
+            shaker, instrumental
+          full: full playful ensemble, nylon guitar, bright twelve string mandolin-like plucked melody, pizzicato violins,
+            hand percussion, upright bass, lively, instrumental
+        bpm: 100
+        key: G major
+        energy: 4.5
+        peak: 6.5
+      cluster_3:
+        group: mist
+        caption: atmospheric misty ambient score, soft evolving pads, low soft pulse, sparse plucked harp-like motifs,
+          muted marimba, a wry light touch of humor, cloud and rain, mysterious, instrumental
+        layers:
+          sparse: a single soft pad and a few distant plucked harp notes and nothing else, extremely sparse, minimal,
+            very quiet, no percussion, no drums, instrumental
+          mid: misty pads, a low soft pulse of toms and a plucked marimba ostinato enter, wry light touch, building,
+            instrumental
+          full: atmospheric full texture, steady soft kick and toms pulse, shaker, plucked marimba and harp ostinato
+            in octaves, swelling string pads, brighter, wry lightness, bigger, instrumental
+        bpm: 75
+        cover_strengths:
+          mid: 0.4
+          full: 0.25
+        key: E minor
+        energy: 3
+        peak: 5
+      cluster_4:
+        group: mist
+        energy: 3.5
+        peak: 6
+      cluster_5:
+        caption: the clouds lift, warm uplifting major key, rising open strings, sustained violins and violas swelling,
+          light acoustic guitar strumming, gentle drums enter, hopeful, instrumental
+        layers:
+          sparse: a single sustained violin note and nothing else, extremely sparse, minimal, hushed, hopeful, no percussion,
+            no drums, instrumental
+          mid: rising strings in open fifths, violins and violas, acoustic guitar strum, soft kick drum enters, instrumental
+          full: the clouds lift, full uplifting major key arrangement, soaring violins violas and cellos, acoustic guitar
+            strumming, driving drums, bright, instrumental
+        bpm: 100
+        key: D major
+        energy: 5
+        peak: 7.5
+      cluster_6:
+        caption: bright sunny coastal, rhythmic acoustic guitar strumming, small four string folk guitar with a warm
+          resonant chime, shaker and tambourine, upbeat, breezy, light, instrumental
+        layers:
+          sparse: a single acoustic guitar playing slow soft strums and nothing else, extremely sparse, minimal, very
+            quiet, no percussion, no drums, instrumental
+          mid: rhythmic guitar and four string folk guitar, shaker and tambourine enter, upbeat, instrumental
+          full: bright sunny coastal full band, strumming guitars, tambourine, bass, hand claps, driving drums, upbeat
+            and joyful, instrumental
+        bpm: 100
+        key: A major
+        energy: 5.5
+        peak: 8
+      cluster_7:
+        caption: earthy groove, hand drums djembe and frame drum, low cello ostinato, warm brass trombones and french
+          horn, deep bass, steamy, rhythmic, instrumental
+        layers:
+          sparse: a single low cello playing slow sustained notes and nothing else, extremely sparse, minimal, very quiet,
+            no percussion, no drums, instrumental
+          mid: low cello ostinato, djembe and frame drum groove enter, warm french horn pad, building, instrumental
+          full: full earthy groove, powerful djembe and frame drums, driving low cello, bold trombones and french horns,
+            deep bass, timpani, dense, loud, instrumental
+        bpm: 100
+        key: F# minor
+        energy: 5.5
+        peak: 8.5
+      cluster_8:
+        caption: tender spacious intimate score, solo felt piano and solo cello only, slow, reverberant, emotional, no
+          percussion, no drums, instrumental
+        layers:
+          sparse: a single felt piano playing slow quiet notes and nothing else, extremely sparse, minimal, very quiet,
+            spacious, no percussion, no drums, instrumental
+          mid: solo felt piano and a solo cello melody, a gentle soft string pad entering, very quiet, no percussion,
+            no drums, no timpani, tender, instrumental
+          full: solo felt piano and a solo cello melody, a gentle soft string pad, very quiet, no percussion, no drums,
+            no timpani, tender, instrumental
+        bpm: 66
+        cover_strengths:
+          mid: 0.4
+        key: B minor
+        energy: 2
+        peak: 4
+        tier_edges:
+        - 3.2
+        - 9.5
+      cluster_9:
+        caption: warm swell, strings building, piano arpeggios, acoustic guitar, timpani and cymbal swells, emotional
+          crescendo, uplifting, instrumental
+        layers:
+          sparse: a single soft piano playing slow quiet notes and nothing else, extremely sparse, minimal, hushed, no
+            percussion, no drums, instrumental
+          mid: piano arpeggios, acoustic guitar, strings entering and growing, instrumental
+          full: warm emotional swell, full strings, piano arpeggios, acoustic guitar, timpani roll and cymbal swell,
+            soaring, instrumental
+        bpm: 100
+        key: G major
+        energy: 6
+        peak: 9
+      reprise:
+        group: finale
+        caption: full orchestral climax, soaring strings, brass, driving drums and timpani, acoustic guitar, triumphant
+          and emotional, big, resolving to a final cadence, instrumental
+        layers:
+          sparse: a single warm acoustic guitar playing a slow hopeful theme and nothing else, extremely sparse, minimal,
+            quiet, no percussion, no drums, instrumental
+          mid: acoustic guitar strumming, strings and piano building, steady drums and bass drum enter, growing, instrumental
+          full: massive full orchestral climax, everything playing at once, full string section in octaves, driving rhythm
+            acoustic guitar strumming, snare and bass drum, timpani rolls, low brass and french horns, cymbal crashes,
+            dense, loud, powerful, triumphant, instrumental
+        tier_edges:
+        - 6.0
+        - 8.0
+        bpm: 100
+        key: A major
+        lift: true
+        level_bias_db: 1
+        energy: 5.5
+        peak: 10
+        ending: cadence
+      end:
+        group: finale
+        energy: 5
+exclude:
+- IMG_0107.*
+- IMG_0108.*
+- receipt_*
+camera_offsets: {}
+cold_open:
+  duration_sec: 22.0
+  max_per_chapter: 2
+  min_principals: 0
+reprise:
+  duration_sec: 17.0
+  min_principals: 2
+  max_per_chapter: 3
+  picks:
+  - IMG_0231.HEIC
+  - IMG_0388.jpeg
+  - IMG_0419.HEIC
+editorial:
+  camera_share_band:
+  - 0.15
+  - 0.35
+orientation_overrides: {}
+voice:
+  reference: my_voice.wav
+  ref_start: 0.0
+  ref_end: 10.0
+  speed: 1.0
+  seed: 11

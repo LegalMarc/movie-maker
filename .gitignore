@@ -1,0 +1,72 @@
+# Git Ignore for Movie Maker
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.uv/
+
+# Local cache & intermediate data
+data/cache/*
+!data/cache/.gitkeep
+data/locks/
+data/runs/
+data/logs/
+data/outputs/*
+!data/outputs/.gitkeep
+
+# User media (ignore actual media binaries, keep folders)
+data/inputs/media/*
+!data/inputs/media/.gitkeep
+data/inputs/voice_sample/*
+!data/inputs/voice_sample/.gitkeep
+data/inputs/music/*
+!data/inputs/music/.gitkeep
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# External tools & models
+external/
+models/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated 3D LUTs (deterministic; regenerate with: python -m src.render.color)
+assets/luts/*.cube
+assets/luts/*.part
+assets/luts/shapers/
+
+# Editorial database, review page output and rating sidecars (generated per project)
+projects/*/edit.sqlite*
+projects/*/review/*
+!projects/*/review/README.md
+projects/*/sidecars/
+.claude/worktrees/
+.claude/launch.json

@@ -1,0 +1,28 @@
+# Copy this folder to projects/<name>/ and change it. One scene per beat; every `say` line is spoken in the cloned voice.
+title: Example demo
+voice:
+  reference: my_voice.wav    # in data/inputs/voice_sample/, not in git
+  ref_start: 0
+  ref_end: 11.0              # 10 to 12 s of clean speech by one person
+  ref_text: "The exact words spoken in that stretch."
+  speed: 1.0
+  seed: 11
+  target_rms: 0.1
+  trim_silence: true
+line_gap: 0.45               # silence between the lines of a scene
+scene_gap: 1.1               # silence after a scene
+scenes:
+  - id: intro
+    say:
+      - This is the example app. It turns a document into a result.
+  - id: run
+    zoom: [[0.5, 1.3, 800, 450]]    # [seconds into the scene, zoom, centre x, centre y] in page pixels (1600x900)
+    say:
+      - Press start, and it goes to work.
+  - id: result
+    say:
+      - And here's the result.
+  - id: end
+    still: end.png                  # from STILLS_DIR, in place of the recording
+    say:
+      - It's open source. The link is on the screen.

@@ -1,0 +1,40 @@
+services:
+  movie-maker-api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+    container_name: movie-maker-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MEDIA_DIR=/app/data/inputs/media
+      - VOICE_SAMPLE_DIR=/app/data/inputs/voice_sample
+      - MUSIC_DIR=/app/data/inputs/music
+      - OUTPUT_DIR=/app/data/outputs
+      - CACHE_DIR=/app/data/cache
+    volumes:
+      - ./data/inputs/media:/app/data/inputs/media:ro
+      - ./data/inputs/voice_sample:/app/data/inputs/voice_sample:ro
+      - ./data/inputs/music:/app/data/inputs/music:ro
+      - ./data/outputs:/app/data/outputs:rw
+      - ./data/cache:/app/data/cache:rw
+    networks:
+      - movie-net
+
+  worker-voice:
+    build:
+      context: .
+      dockerfile: docker/voice/Dockerfile
+    container_name: movie-maker-voice
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./data/inputs/voice_sample:/voice_sample:ro
+      - ./data/cache:/cache:rw
+    networks:
+      - movie-net
+
+networks:
+  movie-net:
+    driver: bridge
